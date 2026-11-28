@@ -70,19 +70,19 @@ No RLS policies or backend auth were modified or verified here. Frontend restric
 
 ## 15. Deployment result
 
-Not yet deployed. Local static export is valid; push to `main` and a successful GitHub Actions run are required.
+Pushed `d6aa143` (Block 11B + Block 12) and `9360954` (Node 20 test-loader fix) to `main`. Workflow run `46180646365` succeeded: build job validated, built, verified, and uploaded `out/`; deploy job completed via `actions/deploy-pages@v5`. An earlier run failed only because Node 20 could not load TypeScript tests; the test hook now transpiles via the existing `typescript` dependency. No other host was used.
 
 ## 16. Actual live URL
 
-`https://craj41273-sketch.github.io/instagram-social/` (configured target only; not yet verified after this build).
+<https://craj41273-sketch.github.io/instagram-social/>
 
 ## 17. Live verification result
 
-Not performed. The pre-change URL returned the documented GitHub Pages 404.
+Verified with `curl` after deployment: homepage HTTP 200 with the Luma title and 144,469-byte HTML; CSS, JS, and `woff2` font URLs under `/instagram-social/_next/` return 200; no `/_next/` root-absolute references; `/post/demo/` direct access returns 200; `/does-not-exist/` returns 404 with the custom 404 page; `/.nojekyll` returns 200. Browser console errors and responsive screenshots were not checked (no browser automation available). GitHub reported Node 20 actions as deprecated but the run succeeded.
 
 ## 18. Git status
 
-HEAD `c0a0c6bd1410e848bff88a5ea3f64599a9503299`; 1 deleted, 103 modified, 10 untracked paths (Block 11B + Block 12), `git diff --check` clean. No commit, reset, force push, or history rewrite.
+The work was committed as `d6aa143` and `9360954` on `main`; no reset, force push, or history rewrite. Live `main` and the deployed site share these commits. `git diff --check` was clean before commit.
 
 ## 19. Remaining limitations
 
@@ -90,9 +90,8 @@ Backend-dependent features stay unavailable until a trusted backend is added. Dy
 
 ## 20. Manual actions required
 
-1. Commit and push to `main` (explicit authorization required).
-2. Watch the `Deploy Luma to GitHub Pages` workflow and confirm it uploads `out/`.
-3. Verify the live homepage, `/404.html`, CSS/JS/font paths, and a demo dynamic route.
-4. Apply migrations `0004`–`0008` and configure Supabase/Neon on a trusted backend if real data features are needed later.
+1. Apply migrations `0004`–`0008` and configure Supabase/Neon on a trusted backend if real data features are needed later; frontend-only restrictions are not a security boundary.
+2. Add real credentials and a trusted backend before claiming auth, DM, upload, moderation, or admin persistence works on the site.
+3. Run browser/responsive checks at 320/375/430/768/1024/1440 px when browser tooling is available.
 
-Status: code configured — yes; static build successful — yes; artifact generated — yes; GitHub Actions successful — not tested; deployment successful — not tested; website verified — not tested.
+Status: code configured — yes; static build successful — yes; artifact generated — yes; GitHub Actions successful — yes (run `46180646365`); deployment successful — yes; website verified — yes (HTTP/asset checks, no browser automation).

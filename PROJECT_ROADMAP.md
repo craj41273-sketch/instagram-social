@@ -199,7 +199,7 @@ Status legend: `[x]` complete, `[~]` in progress, `[ ]` planned.
 - [x] Official Pages workflow validates, builds, verifies `out/index.html`, and uploads only `out/`; old source-upload workflow removed
 - [x] `out/` validated with `index.html`, `404.html`, `.nojekyll`, CSS/JS/fonts/images using `/instagram-social/` paths and no credentials
 - [x] Local validation: typecheck, lint, 94 tests (90 pass, 4 expected integration skips), static build
-- [ ] Push to `main`, GitHub Actions deployment, and live URL verification (pending explicit authorization)
+- [x] Push to `main`, GitHub Actions deployment (`46180646365`), and live URL/asset/direct-route/404 verification
 - [ ] Live Neon/Supabase credentials, real data flows, browser screenshots, and migration application (not available in this environment)
 
 > GitHub Pages is the only website host. Static hosting cannot run Neon Drizzle queries, Server Actions, API routes, Storage uploads, Realtime publishing, or privileged admin writes; those features are documented as unavailable in [`docs/BLOCK_12_REPORT.md`](docs/BLOCK_12_REPORT.md). Only browser sign-out uses Supabase directly; sign-up, login, recovery, confirmation, and OAuth callbacks need the preserved Node backend.
