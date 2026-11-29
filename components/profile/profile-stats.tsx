@@ -31,7 +31,7 @@ interface ProfileStatsProps {
   limit: number;
 }
 
-const statLabel = "text-xs uppercase tracking-[0.14em] text-muted-foreground";
+const statLabel = "text-xs text-muted-foreground";
 
 function SocialDialog({
   username,
@@ -90,9 +90,9 @@ function SocialDialog({
           className="group rounded-md text-left transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
           aria-label={`View ${count} ${direction}`}
         >
-          <span className="flex flex-row-reverse items-baseline justify-end gap-1.5">
+          <span className="flex items-baseline gap-1.5">
+            <span className="text-sm font-semibold tabular-nums">{count}</span>
             <span className={statLabel}>{direction}</span>
-            <span className="text-lg font-semibold tabular-nums">{count}</span>
           </span>
         </button>
       </DialogTrigger>
@@ -167,7 +167,7 @@ export function ProfileStats({
   limit,
 }: ProfileStatsProps) {
   return (
-    <dl className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:gap-x-8">
+    <dl className="flex flex-wrap items-center gap-x-5 gap-y-2">
       <SocialDialog
         username={username}
         direction="followers"
@@ -187,11 +187,11 @@ export function ProfileStats({
       <Link
         href="#posts"
         className={cn(
-          "group flex flex-row-reverse items-baseline justify-end gap-1.5 rounded-md transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring",
+          "group flex items-baseline gap-1.5 rounded-md transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring",
         )}
       >
+        <span className="text-sm font-semibold tabular-nums">{posts}</span>
         <span className={statLabel}>posts</span>
-        <span className="text-lg font-semibold tabular-nums">{posts}</span>
         <Grid3X3 className="size-3 text-muted-foreground" aria-hidden="true" />
       </Link>
     </dl>

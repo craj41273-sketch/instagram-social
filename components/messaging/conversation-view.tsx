@@ -139,8 +139,8 @@ export function ConversationView({
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-3">
+    <div className="flex h-[calc(100svh-9rem)] flex-col gap-3 md:h-[calc(100svh-6rem)]">
+      <div className="flex items-center gap-3 border-b border-border/70 pb-3">
         <PremiumButton premiumVariant="ghost" size="icon" asChild>
           <Link href="/messages" aria-label="Back to messages">
             <ArrowLeft className="size-4" aria-hidden="true" />
@@ -168,8 +168,8 @@ export function ConversationView({
         <ErrorState title="Update failed" description={error} />
       ) : null}
 
-      <div className="max-h-[60vh] min-h-64 overflow-y-auto rounded-2xl border border-border/60 bg-surface/40 p-4">
-        <section aria-label="Conversation messages" className="space-y-3">
+      <div className="min-h-0 flex-1 overflow-y-auto border-b border-border/70 py-4">
+        <section aria-label="Conversation messages" className="space-y-2">
           {cursor ? (
             <div className="flex justify-center">
               <PremiumButton
@@ -198,7 +198,7 @@ export function ConversationView({
                 <div key={message.id} className={cn("flex", mine ? "justify-end" : "justify-start")}>
                   <div
                     className={cn(
-                      "max-w-[85%] rounded-2xl px-3 py-2 text-sm break-words whitespace-pre-wrap",
+                      "max-w-[80%] rounded-lg px-3 py-2 text-sm break-words whitespace-pre-wrap",
                       mine
                         ? "bg-primary text-primary-foreground"
                         : "bg-muted text-foreground",
@@ -237,7 +237,7 @@ export function ConversationView({
       </div>
 
       <form
-        className="space-y-2"
+        className="sticky bottom-0 z-10 flex items-end gap-2 bg-background pt-2"
         onSubmit={(event) => {
           event.preventDefault();
           void send();
@@ -248,6 +248,7 @@ export function ConversationView({
         </label>
         <Textarea
           id="message-draft"
+          className="max-h-32 min-h-11 flex-1 resize-none"
           value={draft}
           maxLength={MESSAGE_MAX_LENGTH}
           placeholder={`Message ${header.displayName}`}
@@ -259,13 +260,17 @@ export function ConversationView({
             }
           }}
         />
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-xs text-muted-foreground">
+        <div className="flex shrink-0 items-center gap-2">
+          <p className="hidden text-[11px] text-muted-foreground sm:block">
             {draft.length}/{MESSAGE_MAX_LENGTH}
           </p>
-          <PremiumButton type="submit" disabled={sending || draft.trim().length === 0}>
+          <PremiumButton
+            type="submit"
+            size="icon"
+            aria-label="Send message"
+            disabled={sending || draft.trim().length === 0}
+          >
             {sending ? <Spinner className="size-4" /> : <SendHorizontal className="size-4" />}
-            Send
           </PremiumButton>
         </div>
       </form>

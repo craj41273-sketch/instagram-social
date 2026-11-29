@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Bell,
@@ -50,6 +50,16 @@ const VERBS: Record<NotificationType, string> = {
   story_reaction: "reacted to your story",
   message: "sent you a message",
 };
+
+function timeGroup(iso: string): string {
+  const date = new Date(iso);
+  const now = new Date();
+  if (date.toDateString() === now.toDateString()) return "Today";
+  const yesterday = new Date(now);
+  yesterday.setDate(now.getDate() - 1);
+  if (date.toDateString() === yesterday.toDateString()) return "Yesterday";
+  return "Earlier";
+}
 
 function mergePages(current: NotificationItem[], incoming: NotificationItem[]): NotificationItem[] {
   const byId = new Map(current.map((item) => [item.id, item]));
@@ -188,17 +198,22 @@ export function NotificationCenter({ initialPage, limit }: NotificationCenterPro
           description="Follows, likes, comments, story reactions, and messages will appear here."
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-border/60 bg-card/80">
-          <ul className="divide-y divide-border/60">
-            {page.items.map((item) => (
-              <NotificationRow
-                key={item.id}
-                item={item}
-                onOpen={() => void markOne(item.id)}
-              />
-            ))}
-          </ul>
-        </div>
+        <ul className="border-y border-border/70">
+          {page.items.map((item, index) => {
+            const group = timeGroup(item.createdAt);
+            const previous = page.items[index - 1];
+            return (
+              <Fragment key={item.id}>
+                {!previous || timeGroup(previous.createdAt) !== group ? (
+                  <li className="bg-muted/40 px-4 py-1.5 text-[11px] font-medium tracking-wide text-muted-foreground sm:px-5">
+                    {group}
+                  </li>
+                ) : null}
+                <NotificationRow item={item} onOpen={() => void markOne(item.id)} />
+              </Fragment>
+            );
+          })}
+        </ul>
       )}
 
       {page.nextCursor ? (

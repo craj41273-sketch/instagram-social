@@ -1,13 +1,25 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Bell, EyeOff, ImageIcon, Search, Sparkles } from "lucide-react";
+import {
+  Bell,
+  Clapperboard,
+  EyeOff,
+  Home,
+  ImageIcon,
+  Plus,
+  Search,
+  Sparkles,
+  User,
+} from "lucide-react";
 import { PageContainer } from "@/components/layout/page-container";
+import { Brand } from "@/components/shared/brand";
 import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorState } from "@/components/shared/error-state";
 import { FormField } from "@/components/shared/form-field";
 import { ImageContainer } from "@/components/shared/image-container";
 import { SensitiveSurface } from "@/components/shared/sensitive-surface";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 import {
   SkeletonCard,
   SkeletonLine,
@@ -85,6 +97,14 @@ const colorTokens = [
   { name: "Muted", token: "muted", className: "bg-muted", foreground: "text-foreground" },
 ] as const;
 
+const socialDestinations = [
+  { label: "Home", icon: Home },
+  { label: "Search", icon: Search },
+  { label: "Create", icon: Plus },
+  { label: "Reels", icon: Clapperboard },
+  { label: "Profile", icon: User },
+] as const;
+
 export default function DesignSystemPage() {
   const { toast } = useToast();
 
@@ -111,7 +131,7 @@ export default function DesignSystemPage() {
       <div className="mt-10 grid gap-5 lg:grid-cols-2">
         <Section
           title="Color tokens"
-          description="Dark-first palette with accessible semantic accents."
+          description="Light-first palette with accessible semantic accents."
         >
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {colorTokens.map((color) => (
@@ -159,6 +179,32 @@ export default function DesignSystemPage() {
               <Bell className="size-4" aria-hidden="true" />
             </IconButton>
             <Spinner label="Loading example" />
+          </div>
+        </Section>
+
+        <Section
+          title="Social shell"
+          description="Compact mobile header with a safe-area bottom bar; sidebar on desktop."
+        >
+          <div className="space-y-4">
+            <div className="flex items-center justify-between border-b border-border/70 pb-3">
+              <Brand />
+              <ThemeToggle />
+            </div>
+            <div className="flex items-center justify-around rounded-lg border border-border/70 py-2">
+              {socialDestinations.map(({ label, icon: Icon }) => (
+                <div
+                  key={label}
+                  className="flex min-w-12 flex-col items-center gap-1 text-[10px] text-muted-foreground"
+                >
+                  <Icon className="size-[18px]" aria-hidden="true" />
+                  <span>{label}</span>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Create reuses the existing post dialog. Unread badges come from the database.
+            </p>
           </div>
         </Section>
 
@@ -452,7 +498,7 @@ export default function DesignSystemPage() {
 
         <Section
           title="Search affordance"
-          description="A sample input treatment for future discovery surfaces."
+          description="The input treatment used by explore and message search."
         >
           <div className="relative">
             <Search

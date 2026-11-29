@@ -13,11 +13,10 @@ interface BrandProps {
 export function Brand({ className, compact = false }: BrandProps) {
   return (
     <div className={cn("flex items-center gap-2.5", className)}>
-      <span className="relative flex size-9 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-violet-500 via-indigo-500 to-sky-400 shadow-[0_10px_28px_-14px_var(--primary)]">
-        <span className="absolute -right-3 -top-3 size-8 rounded-full bg-white/20 blur-md" />
+      <span className="flex size-8 items-center justify-center rounded-lg bg-primary">
         <svg
           viewBox="0 0 32 32"
-          className="relative size-5 text-white"
+          className="relative size-5 text-primary-foreground"
           fill="none"
           stroke="currentColor"
           strokeWidth="2.1"
@@ -29,7 +28,7 @@ export function Brand({ className, compact = false }: BrandProps) {
         </svg>
       </span>
       {!compact && (
-        <span className="font-heading text-lg tracking-tight">{APP_NAME}</span>
+        <span className="text-base font-semibold tracking-tight">{APP_NAME}</span>
       )}
     </div>
   );

@@ -27,22 +27,22 @@ function subscribe(callback: () => void): () => void {
 }
 
 function getSnapshot(): Theme {
-  if (typeof window === "undefined") return "dark";
+  if (typeof window === "undefined") return "light";
 
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === "light"
-      ? "light"
-      : "dark";
+    return window.localStorage.getItem(STORAGE_KEY) === "dark"
+      ? "dark"
+      : "light";
   } catch {
-    return "dark";
+    return "light";
   }
 }
 
 function getServerSnapshot(): Theme {
-  return "dark";
+  return "light";
 }
 
-/** Dark-first theme controller with an optional light mode. */
+/** Light-first theme controller with an optional dark mode. */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const theme = React.useSyncExternalStore(
     subscribe,
@@ -60,7 +60,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const toggleTheme = React.useCallback(() => {
-    setTheme(getSnapshot() === "dark" ? "light" : "dark");
+    setTheme(getSnapshot() === "light" ? "dark" : "light");
   }, [setTheme]);
 
   React.useEffect(() => {

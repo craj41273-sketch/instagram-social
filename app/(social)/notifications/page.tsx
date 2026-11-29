@@ -30,14 +30,8 @@ export default async function NotificationsPage() {
   }
 
   return (
-    <PageContainer className="max-w-3xl space-y-6">
-      <div>
-        <p className="text-xs uppercase tracking-[0.18em] text-primary">Activity</p>
-        <h1 className="font-heading text-2xl tracking-tight sm:text-3xl">Notifications</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Follows, likes, comments, story reactions, and messages from Luma.
-        </p>
-      </div>
+    <PageContainer className="max-w-2xl space-y-4">
+      <h1 className="py-2 text-base font-semibold">Notifications</h1>
 
       {failed || !page ? (
         <ErrorState

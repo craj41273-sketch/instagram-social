@@ -45,7 +45,7 @@ export function ImageContainer({
   return (
     <div
       className={cn(
-        "group relative isolate overflow-hidden rounded-2xl bg-muted ring-1 ring-foreground/5",
+        "group relative isolate overflow-hidden rounded-lg bg-muted",
         ratioStyles[ratio],
         className,
       )}
@@ -60,19 +60,15 @@ export function ImageContainer({
           sizes={sizes}
           priority={priority}
           unoptimized={unoptimized}
-          className={cn(
-            fitStyles[fit],
-            "transition-transform duration-500 ease-soft group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
-          )}
+          className={fitStyles[fit]}
         />
       ) : (
         <div
           role="img"
           aria-label={alt}
-          className="absolute inset-0 bg-[radial-gradient(circle_at_28%_18%,color-mix(in_oklch,var(--primary)_38%,transparent),transparent_55%),linear-gradient(140deg,var(--surface-elevated),var(--background))]"
+          className="absolute inset-0 bg-muted"
         />
       )}
-      <div className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.06]" />
     </div>
   );
 }

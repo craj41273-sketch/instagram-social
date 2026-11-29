@@ -20,14 +20,9 @@ export default async function SearchRoute() {
   }
 
   return (
-    <PageContainer className="max-w-5xl space-y-7">
-      <header className="space-y-2">
-        <p className="text-xs uppercase tracking-[0.18em] text-primary">Global search</p>
-        <h1 className="font-heading text-3xl tracking-tight sm:text-4xl">Find something worth seeing</h1>
-        <p className="max-w-2xl text-sm text-muted-foreground">
-          Search real Luma accounts by username or display name, and real posts by caption. Results
-          are bounded and never include private profile fields.
-        </p>
+    <PageContainer className="max-w-3xl space-y-5">
+      <header>
+        <h1 className="text-base font-semibold">Search</h1>
       </header>
       <SearchExperience
         initialQuery={initialQuery}

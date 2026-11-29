@@ -33,7 +33,7 @@ export function ExploreGrid({ page, tag }: ExploreGridProps) {
 
   return (
     <div className="space-y-5">
-      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5">
+      <ul className="grid grid-cols-3 gap-0.5 sm:gap-1 lg:grid-cols-4 xl:grid-cols-5">
         {page.items.map((post, index) => {
           const src = safeHttpUrl(post.media[0]?.publicUrl) ?? undefined;
           const alt = post.caption
@@ -45,7 +45,7 @@ export function ExploreGrid({ page, tag }: ExploreGridProps) {
               <Link
                 href={`/post/${post.id}`}
                 aria-label={alt}
-                className="group relative block overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="group relative block overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <ImageContainer
                   alt={alt}
@@ -54,13 +54,8 @@ export function ExploreGrid({ page, tag }: ExploreGridProps) {
                   priority={index < 4}
                   unoptimized
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 20vw"
-                  className="rounded-xl"
+                  className="rounded-none"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-2 pt-8 opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100 motion-reduce:transition-none">
-                  <p className="line-clamp-2 text-[11px] leading-snug text-white">
-                    {post.caption || "Photo post"}
-                  </p>
-                </div>
                 {post.media.length > 1 ? (
                   <span className="pointer-events-none absolute top-2 right-2 inline-flex items-center gap-1 rounded-md bg-black/60 px-1.5 py-1 text-[10px] font-medium text-white backdrop-blur-sm">
                     <Images className="size-3" aria-hidden="true" />

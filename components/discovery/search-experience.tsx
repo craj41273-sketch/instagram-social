@@ -10,7 +10,6 @@ import { ImageContainer } from "@/components/shared/image-container";
 import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorState } from "@/components/shared/error-state";
 import { SkeletonLine, SkeletonUserPreview } from "@/components/shared/skeletons";
-import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { PremiumButton } from "@/components/ui/premium-button";
@@ -47,18 +46,18 @@ function appendPage<T>(previous: SearchPage<T>, next: SearchPage<T>): SearchPage
 
 function SearchSkeleton() {
   return (
-    <div className="space-y-6" aria-hidden="true">
-      <div className="grid gap-2 sm:grid-cols-2">
+    <div className="space-y-5" aria-hidden="true">
+      <div className="grid gap-x-4 sm:grid-cols-2">
         {Array.from({ length: 4 }, (_, index) => (
-          <Card key={index} className="p-4">
+          <div key={index} className="border-b border-border/70 py-3">
             <SkeletonUserPreview />
-          </Card>
+          </div>
         ))}
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-3 gap-0.5">
         {Array.from({ length: 6 }, (_, index) => (
           <div key={index} className="space-y-2">
-            <Skeleton className="aspect-square w-full rounded-xl" />
+            <Skeleton className="aspect-square w-full" />
             <SkeletonLine className="h-3 w-3/4" />
           </div>
         ))}
@@ -269,7 +268,7 @@ export function SearchExperience({
                   <h2 id="people-results-heading" className="font-heading text-lg">
                     People
                   </h2>
-                  <ul className="grid gap-2 sm:grid-cols-2">
+                  <ul className="grid gap-x-4 sm:grid-cols-2">
                     {people.map((person: SearchPerson) => (
                       <PeopleResult
                         key={person.userId}
@@ -286,7 +285,7 @@ export function SearchExperience({
                   <h2 id="post-results-heading" className="font-heading text-lg">
                     Posts
                   </h2>
-                  <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                  <ul className="grid grid-cols-3 gap-0.5">
                     {posts.map((post: SearchPost, index: number) => (
                       <PostResult key={post.postId} post={post} priority={index < 4} />
                     ))}
@@ -327,9 +326,8 @@ function PeopleResult({
   const profileHref = `/profile/${encodeURIComponent(person.username)}`;
 
   return (
-    <li>
-      <Card className="p-4">
-        <div className="flex min-w-0 items-start gap-3">
+    <li className="border-b border-border/70 py-3">
+      <div className="flex min-w-0 items-start gap-3">
           <Link href={profileHref} className="shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-ring">
             <ProfileAvatar name={person.displayName} src={person.avatarUrl} size="md" />
           </Link>
@@ -362,8 +360,7 @@ function PeopleResult({
               compact
             />
           </div>
-        </div>
-      </Card>
+      </div>
     </li>
   );
 }
@@ -377,7 +374,7 @@ function PostResult({ post, priority }: { post: SearchPost; priority: boolean })
     <li className="min-w-0">
       <Link
         href={`/post/${post.postId}`}
-        className="group block overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="group block overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         aria-label={alt}
       >
         <ImageContainer
@@ -387,7 +384,7 @@ function PostResult({ post, priority }: { post: SearchPost; priority: boolean })
           priority={priority}
           unoptimized
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-          className="rounded-xl"
+          className="rounded-none"
         />
         <div className="mt-2 space-y-1 px-0.5">
           <p className="line-clamp-2 text-xs text-foreground">{post.caption || "Photo post"}</p>

@@ -34,12 +34,12 @@ export function ProfileAvatar({
       size={size === "md" ? "default" : size === "sm" ? "sm" : "lg"}
       className={cn(
         sizeStyles[size],
-        "ring-2 ring-background shadow-lift",
+        "ring-1 ring-border",
         className,
       )}
     >
       {imageSrc ? <AvatarImage src={imageSrc} alt={`${name}'s avatar`} /> : null}
-      <AvatarFallback className="bg-gradient-to-br from-primary/25 to-accent text-foreground">
+      <AvatarFallback className="bg-accent text-accent-foreground">
         {profileInitials(name)}
       </AvatarFallback>
     </Avatar>

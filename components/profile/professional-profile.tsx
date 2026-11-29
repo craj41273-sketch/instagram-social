@@ -73,10 +73,10 @@ export async function ProfessionalProfile({
   return (
     <section
       aria-labelledby="professional-profile-heading"
-      className="rounded-2xl border border-border/70 bg-card/70 p-4 sm:p-5"
+      className="border-b border-border/70 pb-5"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <h2 id="professional-profile-heading" className="font-heading text-lg tracking-tight">
+        <h2 id="professional-profile-heading" className="text-sm font-semibold">
           Professional profile
         </h2>
         <StatusBadge tone="brand">{humanize(data.category)}</StatusBadge>
@@ -95,7 +95,7 @@ export async function ProfessionalProfile({
       {details.length > 0 ? (
         <dl className="mt-4 grid gap-3 sm:grid-cols-2">
           {details.map(([key, value]) => (
-            <div key={key} className="min-w-0 rounded-xl border border-border/60 bg-surface/40 p-3">
+            <div key={key} className="min-w-0 border-l border-border pl-3">
               <dt className="text-xs text-muted-foreground">{humanize(key)}</dt>
               <dd className="mt-1 break-words text-sm">{detailText(value)}</dd>
             </div>
@@ -126,7 +126,7 @@ export async function ProfessionalProfile({
               return (
                 <li
                   key={project.id}
-                  className="rounded-xl border border-border/70 bg-surface/40 p-3"
+                  className="border-t border-border pt-3"
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="font-medium">{project.title}</p>

@@ -1,6 +1,6 @@
 # Luma
 
-Premium, dark-first photo-sharing experience built on Next.js. **Blocks 1–10 and Block 11A are complete locally.** Profiles include validated avatar/cover uploads, real social graph state, and a DB-backed post grid. Posts add multi-image creation, media viewing, owner-only editing/deletion, and a paginated feed. Block 7 adds a self/following social feed, database-backed likes, comments, and a post detail conversation. Block 8 adds a real-photo Explore grid, debounced global search, discover-people suggestions, and explainable trending. Block 9 adds 24-hour photo stories with a feed tray, full-screen viewer, unique view tracking, reactions, and owner-only deletion. Block 10 adds one-to-one messages, a notification center, unread badges, and optional realtime refresh signals. Block 11A adds privacy controls, professional identities, community trust, authenticated reporting with bounded chat evidence, admin risk/moderation/appeals, and real safety metrics. Remote Neon/Supabase verification still requires real credentials.
+Premium, light-first photo-sharing experience built on Next.js. **Blocks 1–10 and Block 11A are complete locally.** Profiles include validated avatar/cover uploads, real social graph state, and a DB-backed post grid. Posts add multi-image creation, media viewing, owner-only editing/deletion, and a paginated feed. Block 7 adds a self/following social feed, database-backed likes, comments, and a post detail conversation. Block 8 adds a real-photo Explore grid, debounced global search, discover-people suggestions, and explainable trending. Block 9 adds 24-hour photo stories with a feed tray, full-screen viewer, unique view tracking, reactions, and owner-only deletion. Block 10 adds one-to-one messages, a notification center, unread badges, and optional realtime refresh signals. Block 11A adds privacy controls, professional identities, community trust, authenticated reporting with bounded chat evidence, admin risk/moderation/appeals, and real safety metrics. Remote Neon/Supabase verification still requires real credentials.
 
 ## Stack
 
@@ -242,7 +242,7 @@ public/               Static assets
 - [x] Clean layered folder structure and reusable utilities
 - [x] Lazy, typed Drizzle/Neon and Supabase clients
 - [x] Environment validation and `.env.example`
-- [x] Original Luma brand, dark-first tokens, optional light theme
+- [x] Original Luma brand, light-first tokens, optional dark theme
 - [x] Complete reusable component library and state components
 - [x] Responsive design-system showcase at `/design-system`
 - [x] Premium landing page with responsive nav, photography hero, features, and honest illustrative content

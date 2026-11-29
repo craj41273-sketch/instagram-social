@@ -22,20 +22,20 @@ export function EmptyState({
   return (
     <section
       className={cn(
-        "flex flex-col items-center justify-center rounded-2xl border border-dashed border-border/80 bg-surface/40 px-6 py-12 text-center",
+        "flex flex-col items-center justify-center px-4 py-10 text-center",
         className,
       )}
     >
-      <span className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
-        <Icon className="size-5" aria-hidden="true" />
+      <span className="mb-3 flex size-10 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+        <Icon className="size-[18px]" aria-hidden="true" />
       </span>
-      <h3 className="font-heading text-xl">{title}</h3>
+      <h3 className="text-base font-semibold">{title}</h3>
       {description && (
-        <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-1 max-w-sm text-sm leading-relaxed text-muted-foreground">
           {description}
         </p>
       )}
-      {action && <div className="mt-6">{action}</div>}
+      {action && <div className="mt-4">{action}</div>}
     </section>
   );
 }

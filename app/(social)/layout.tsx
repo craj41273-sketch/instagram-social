@@ -9,7 +9,7 @@ import { getUnreadCounts } from "@/lib/db/messaging";
 import { logServerError } from "@/lib/logging";
 import type { UnreadCounts } from "@/lib/messaging/types";
 
-/** Responsive shell for profiles, posts, explore, search, and messages. */
+/** Responsive social shell: compact mobile header/bottom bar, desktop sidebar. */
 export default async function SocialLayout({ children }: { children: ReactNode }) {
   const current = await getApiProfile("social.layout.identity");
   let isAdmin = false;
@@ -28,24 +28,27 @@ export default async function SocialLayout({ children }: { children: ReactNode }
   }
 
   return (
-    <>
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-        <PageContainer className="flex flex-col items-start gap-1 py-2 sm:h-16 sm:flex-row sm:items-center sm:justify-between sm:py-0">
+    <div className="min-h-svh md:pl-56">
+      <header className="sticky top-0 z-30 border-b border-border/70 bg-background/95 backdrop-blur md:static md:h-0 md:border-0">
+        <PageContainer className="flex h-14 items-center justify-between md:hidden">
           <Link
-            href="/"
-            className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-ring"
+            href="/posts"
+            className="rounded-lg focus-visible:outline-2 focus-visible:outline-ring"
             aria-label="Luma home"
           >
             <Brand />
           </Link>
-          <SocialNav
-            userId={current?.user.id ?? null}
-            initialCounts={unread}
-            isAdmin={isAdmin}
-          />
         </PageContainer>
+        <SocialNav
+          userId={current?.user.id ?? null}
+          username={current?.user.username ?? null}
+          initialCounts={unread}
+          isAdmin={isAdmin}
+        />
       </header>
-      <main className="flex-1 py-8 sm:py-10">{children}</main>
-    </>
+      <main className="min-h-[calc(100svh-3.5rem)] py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:min-h-svh md:py-8 md:pb-10">
+        {children}
+      </main>
+    </div>
   );
 }

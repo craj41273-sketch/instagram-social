@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { EmptyState } from "@/components/shared/empty-state";
-import { Card } from "@/components/ui/card";
 import { FollowButton } from "@/components/profile/follow-button";
 import { MessageButton } from "@/components/messaging/message-button";
 import { ProfileAvatar } from "@/components/profile/profile-avatar";
@@ -79,16 +78,14 @@ export function UserList({
   }
 
   return (
-    <Card className="divide-y divide-border/60 py-0">
-      <ul>
-        {items.map((item) => (
-          <UserListItem
-            key={`${item.userId}-${item.followedAt}`}
-            item={item}
-            viewerUsername={viewerUsername}
-          />
-        ))}
-      </ul>
-    </Card>
+    <ul className="divide-y divide-border/70 border-y border-border/70">
+      {items.map((item) => (
+        <UserListItem
+          key={`${item.userId}-${item.followedAt}`}
+          item={item}
+          viewerUsername={viewerUsername}
+        />
+      ))}
+    </ul>
   );
 }

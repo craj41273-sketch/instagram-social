@@ -56,7 +56,7 @@ export default async function ConversationPage({ params }: ConversationPageProps
   }
 
   return (
-    <PageContainer className="max-w-3xl space-y-5">
+    <PageContainer className="max-w-2xl">
       <ConversationView
         conversationId={conversationId}
         viewerId={current.user.id}

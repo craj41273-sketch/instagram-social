@@ -23,18 +23,18 @@ export function ErrorState({
     <section
       role="alert"
       className={cn(
-        "flex flex-col items-center justify-center rounded-2xl border border-destructive/20 bg-destructive/[0.04] px-6 py-12 text-center",
+        "flex flex-col items-center justify-center px-4 py-10 text-center",
         className,
       )}
     >
-      <span className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-destructive/12 text-destructive">
-        <Icon className="size-5" aria-hidden="true" />
+      <span className="mb-3 flex size-10 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
+        <Icon className="size-[18px]" aria-hidden="true" />
       </span>
-      <h2 className="font-heading text-xl text-foreground">{title}</h2>
-      <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
+      <h2 className="text-base font-semibold text-foreground">{title}</h2>
+      <p className="mt-1 max-w-sm text-sm leading-relaxed text-muted-foreground">
         {description}
       </p>
-      {action && <div className="mt-6">{action}</div>}
+      {action && <div className="mt-4">{action}</div>}
     </section>
   );
 }

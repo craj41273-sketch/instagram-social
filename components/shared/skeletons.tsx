@@ -26,11 +26,11 @@ export function SkeletonCard({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "space-y-4 rounded-2xl border border-border/60 bg-card p-card",
+        "space-y-3 border-t border-border/70 pt-4",
         className,
       )}
     >
-      <Skeleton className="aspect-[4/3] w-full rounded-xl" />
+      <Skeleton className="aspect-[4/3] w-full rounded-lg" />
       <SkeletonLine className="h-4 w-2/3" />
       <SkeletonLine className="w-full" />
       <SkeletonLine className="w-4/5" />

@@ -45,7 +45,7 @@
 - Follow `docs/DESIGN_SYSTEM.md` for tokens, components, and usage rules.
 - Use semantic Tailwind tokens; avoid raw hex colors and bespoke shadows.
 - Compose from existing UI/shared components before creating new ones.
-- Keep dark mode as the default; light mode is an opt-in class managed by `ThemeProvider`.
+- Keep light mode as the default; dark mode is an opt-in class managed by `ThemeProvider`.
 - Preserve keyboard focus styles, `aria-label`s on icon-only controls, and reduced-motion behavior.
 
 ## Commits and changes

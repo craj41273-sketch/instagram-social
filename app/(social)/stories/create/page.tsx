@@ -15,22 +15,19 @@ export default async function CreateStoryPage() {
   await requireProfile();
 
   return (
-    <PageContainer className="max-w-xl space-y-6">
+    <PageContainer className="max-w-xl space-y-4">
       <div>
-        <p className="text-xs uppercase tracking-[0.18em] text-primary">Stories</p>
-        <h1 className="mt-1 font-heading text-2xl tracking-tight sm:text-3xl">
-          Share a moment
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Pick one image, add optional words, and publish it for 24 hours.
+        <h1 className="py-2 text-base font-semibold">Add story</h1>
+        <p className="text-sm text-muted-foreground">
+          One image, optional words, visible for 24 hours.
         </p>
       </div>
 
-      <div className="rounded-2xl border border-border/70 bg-surface/50 p-4 shadow-soft sm:p-6">
+      <div className="border-t border-border/70 pt-4">
         <StoryCreateForm />
       </div>
 
-      <PremiumButton premiumVariant="ghost" asChild>
+      <PremiumButton premiumVariant="ghost" size="sm" asChild>
         <Link href="/posts">Back to feed</Link>
       </PremiumButton>
     </PageContainer>

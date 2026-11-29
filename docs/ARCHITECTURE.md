@@ -82,7 +82,7 @@ The UI layer is backed by a documented design system (`docs/DESIGN_SYSTEM.md`):
 - **Tokens** live in `app/globals.css` as CSS variables and Tailwind `@theme` entries. Components consume semantic utilities (`bg-surface`, `text-muted-foreground`, `shadow-lift`) rather than raw colors.
 - **Primitives** in `components/ui/` are either generated shadcn/ui components or thin wrappers around them (`PremiumButton`, `IconButton`, `StatusBadge`, `Spinner`, `Toast`). Generated files are not edited by hand.
 - **Composite components** in `components/shared/` combine primitives into reusable patterns: `Brand`, `ThemeToggle`, `UserPreview`, `ImageContainer`, `EmptyState`, `ErrorState`, form fields, and skeletons.
-- **Providers** are mounted once in the root layout: `ThemeProvider` (dark-first theme), `TooltipProvider`, and `ToastProvider`. They are client components that wrap server-rendered children.
+- **Providers** are mounted once in the root layout: `ThemeProvider` (light-first theme), `TooltipProvider`, and `ToastProvider`. They are client components that wrap server-rendered children.
 - **Route groups** keep shells separate: `(site)` supplies marketing navigation and footer, `(auth)` supplies the focused `AuthShell`. Neither group changes the public URL.
 - **Auth boundary** is server-backed: shared Zod schemas validate in the client
   forms and again in server actions; Supabase Auth owns identity/sessions and

@@ -7,7 +7,6 @@ import { loginAction } from "@/lib/static/actions";
 import { AuthAlert } from "@/components/auth/auth-alert";
 import { AuthCheckbox } from "@/components/auth/auth-checkbox";
 import { PasswordInput } from "@/components/auth/password-input";
-import { SocialLoginButton } from "@/components/auth/social-login-button";
 import { SubmitButton } from "@/components/auth/submit-button";
 import { FormField } from "@/components/shared/form-field";
 import { Input } from "@/components/ui/input";
@@ -156,8 +155,6 @@ export function LoginForm({ notice }: LoginFormProps) {
           Create an account
         </Link>
       </p>
-
-      <SocialLoginButton />
     </form>
   );
 }

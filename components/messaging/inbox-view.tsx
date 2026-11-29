@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Search } from "lucide-react";
 import { ProfileAvatar } from "@/components/profile/profile-avatar";
 import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorState } from "@/components/shared/error-state";
 import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { PremiumButton } from "@/components/ui/premium-button";
 import { Spinner } from "@/components/ui/spinner";
 import { fetchJson } from "@/lib/api/client";
@@ -34,6 +34,7 @@ export function InboxView({ initialPage, limit }: InboxViewProps) {
   const [pending, setPending] = useState(false);
   const [respondingRequest, setRespondingRequest] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
 
   const refresh = useCallback(async () => {
     if (document.hidden) return;
@@ -99,33 +100,60 @@ export function InboxView({ initialPage, limit }: InboxViewProps) {
     }
   }
 
+  const normalizedQuery = query.trim().toLowerCase();
+  const visibleItems = normalizedQuery
+    ? page.items.filter((item) =>
+        [item.displayName, item.username, item.lastMessagePreview]
+          .join(" ")
+          .toLowerCase()
+          .includes(normalizedQuery),
+      )
+    : page.items;
+
   return (
     <div className="space-y-3">
+      <div className="relative">
+        <Search
+          className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+          aria-hidden="true"
+        />
+        <Input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search messages"
+          aria-label="Search messages"
+          className="pl-9"
+        />
+      </div>
+
       {error ? (
         <ErrorState
           title="Inbox update failed"
           description={error}
         />
       ) : null}
-      {page.items.length === 0 ? (
+      {visibleItems.length === 0 ? (
         <EmptyState
           icon={MessageCircle}
-          title="No conversations yet"
-          description="Open a profile or search result and use Message to start a real conversation."
+          title={normalizedQuery ? "No matching conversations" : "No conversations yet"}
+          description={
+            normalizedQuery
+              ? "Try a different name, username, or message text."
+              : "Open a profile or search result and use Message to start a real conversation."
+          }
         />
       ) : (
-        <Card className="divide-y divide-border/60 py-0">
-          <ul>
-            {page.items.map((item) => (
-              <InboxRow
-                key={item.conversationId}
-                item={item}
-                responding={respondingRequest === item.conversationId}
-                onRespond={(action) => void respondToRequest(item.conversationId, action)}
-              />
-            ))}
-          </ul>
-        </Card>
+        <ul className="divide-y divide-border/70 border-y border-border/70">
+          {visibleItems.map((item) => (
+            <InboxRow
+              key={item.conversationId}
+              item={item}
+              responding={respondingRequest === item.conversationId}
+              onRespond={(action) => void respondToRequest(item.conversationId, action)}
+            />
+          ))}
+        </ul>
       )}
       {page.nextCursor ? (
         <div className="flex justify-center">

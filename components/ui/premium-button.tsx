@@ -6,7 +6,7 @@ type PremiumVariant = "gradient" | "soft" | "outline" | "ghost" | "danger";
 
 const premiumStyles: Record<PremiumVariant, string> = {
   gradient:
-    "border-0 bg-gradient-to-r from-violet-500 via-indigo-500 to-sky-500 text-white shadow-glow hover:from-violet-400 hover:via-indigo-400 hover:to-sky-400",
+    "border-0 bg-primary text-primary-foreground shadow-none hover:bg-primary/90",
   soft: "bg-primary/10 text-primary hover:bg-primary/16",
   outline: "border-border/80 bg-surface/60 hover:bg-accent",
   ghost: "text-muted-foreground hover:bg-accent hover:text-foreground",

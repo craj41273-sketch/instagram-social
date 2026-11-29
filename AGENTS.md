@@ -36,7 +36,7 @@ Current state: Blocks 1–11B are complete locally and Block 12 converted the si
 - Use `@/*` imports, `cn()` for class merging, and Lucide icons. Do not hand-edit generated `components/ui/` primitives; use `npx shadcn@latest add <name>` and add app-specific variants as wrappers instead.
 - Follow `docs/DESIGN_SYSTEM.md`. Use semantic tokens (`bg-surface`, `text-muted-foreground`, `shadow-lift`, `ease-soft`) instead of raw colors or one-off styles.
 - Compose UI from the existing library in `components/ui/` and `components/shared/`; do not duplicate utility strings or build parallel component systems.
-- Keep dark mode as the default. Light mode is opt-in via `ThemeProvider`; never hard-code light-only or dark-only colors.
+- Keep light mode as the default. Dark mode is opt-in via `ThemeProvider`; never hard-code light-only or dark-only colors.
 - Use `EmptyState`, `ErrorState`, `Skeleton`/`Spinner`, and `useToast()` for loading, failure, and feedback states. Keep all controls keyboard accessible and preserve reduced-motion behavior.
 - The `/design-system` route is the living reference. Update it and `docs/DESIGN_SYSTEM.md` whenever a token or shared component changes.
 

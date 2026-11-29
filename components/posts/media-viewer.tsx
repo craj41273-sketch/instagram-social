@@ -59,7 +59,7 @@ export function MediaViewer({ media, label, className }: MediaViewerProps) {
           type="button"
           onClick={() => setOpen(true)}
           aria-label={`Open media viewer for ${label}`}
-          className="absolute inset-0 z-10 cursor-zoom-in rounded-2xl focus-visible:outline-2 focus-visible:outline-ring"
+          className="absolute inset-0 z-10 cursor-zoom-in rounded-lg focus-visible:outline-2 focus-visible:outline-ring"
         />
         <span className="pointer-events-none absolute right-3 bottom-3 z-20 inline-flex items-center gap-1.5 rounded-md bg-black/65 px-2 py-1 text-xs text-white backdrop-blur-sm">
           <Images className="size-3.5" aria-hidden="true" />

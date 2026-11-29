@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { StatusBadge } from "@/components/ui/status-badge";
 
 interface AuthFormWrapperProps {
   eyebrow: string;
@@ -9,7 +8,7 @@ interface AuthFormWrapperProps {
   footer?: ReactNode;
 }
 
-/** Shared card, heading, and footer region for every authentication form. */
+/** Shared heading and footer region for every authentication form. */
 export function AuthFormWrapper({
   eyebrow,
   title,
@@ -18,20 +17,22 @@ export function AuthFormWrapper({
   footer,
 }: AuthFormWrapperProps) {
   return (
-    <section className="rounded-3xl border border-border/60 bg-card/70 p-6 shadow-soft sm:p-8">
-      <StatusBadge tone="brand">{eyebrow}</StatusBadge>
-      <h1 className="mt-4 font-heading text-headline">{title}</h1>
-      {description && (
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          {description}
-        </p>
-      )}
-      <div className="mt-7">{children}</div>
-      {footer && (
-        <div className="mt-7 border-t border-border/60 pt-5 text-sm text-muted-foreground">
+    <section className="space-y-5">
+      <header className="space-y-1.5 text-center">
+        <p className="text-xs font-medium text-primary">{eyebrow}</p>
+        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        {description ? (
+          <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
+        ) : null}
+      </header>
+
+      <div>{children}</div>
+
+      {footer ? (
+        <div className="border-t border-border/70 pt-4 text-center text-xs leading-relaxed text-muted-foreground">
           {footer}
         </div>
-      )}
+      ) : null}
     </section>
   );
 }

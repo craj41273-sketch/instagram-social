@@ -1,63 +1,64 @@
 # Luma design system
 
-Luma is an original, dark-first visual language for a premium photo-sharing product. It borrows nothing from existing social logos or UI kits: the mark is a prism, the palette is violet light on near-black, and the typography pairs a geometric sans with a refined serif display.
+Luma is an original, light-first visual language for a premium photo-sharing product: a near-white canvas, dark text, hairline separators, and one restrained indigo accent. Dark remains an opt-in theme. The prism mark, typography, and component vocabulary are original to Luma.
 
 ## Brand identity
 
 - **Name:** Luma — light, luminance, and luminous frames.
-- **Mark:** prism silhouette with a central point of light; gradient from violet to sky blue.
-- **Personality:** quiet, precise, warm, and confident. No novelty gradients or loud shadows.
+- **Mark:** prism silhouette with a central point of light in a flat primary square.
+- **Personality:** quiet, precise, warm, and confident. No novelty gradients, oversized headings, loud shadows, or looping motion in social surfaces.
 - **Favicon / mark:** `app/icon.svg` and `components/shared/brand.tsx`.
 
 ## Color tokens
 
 All colors are CSS custom properties in `app/globals.css` and are exposed as Tailwind utilities via `@theme inline`.
 
-| Token | Purpose | Dark (default) | Light (opt-in) |
+| Token | Purpose | Light (default) | Dark (opt-in) |
 | --- | --- | --- | --- |
-| `background` | App canvas | near-black violet | near-white |
-| `foreground` | Primary text | off-white | near-black |
-| `surface` / `surface-elevated` | Quiet content planes | charcoal | soft white |
-| `card` / `card-foreground` | Cards and panels | slightly lighter | white |
-| `popover` | Menus, dialogs, tooltips | elevated surface | white |
-| `primary` / `primary-foreground` | Brand actions | violet | deeper violet |
-| `secondary` | Low-emphasis actions | charcoal | mist |
-| `muted` / `muted-foreground` | Secondary surfaces/text | muted charcoal | muted slate |
-| `accent` | Hover/selected state | violet-tinted | violet-tinted |
-| `destructive` | Errors, danger actions | soft red | deep red |
+| `background` | App canvas | near-white | near-black violet |
+| `foreground` | Primary text | near-black | off-white |
+| `surface` / `surface-elevated` | Quiet content planes | soft white | charcoal |
+| `card` / `card-foreground` | Cards and panels | white | slightly lighter |
+| `popover` | Menus, dialogs, tooltips | white | elevated surface |
+| `primary` / `primary-foreground` | Brand actions | restrained indigo | violet |
+| `secondary` | Low-emphasis actions | mist | charcoal |
+| `muted` / `muted-foreground` | Secondary surfaces/text | muted slate | muted charcoal |
+| `accent` | Hover/selected state | indigo-tinted | violet-tinted |
+| `destructive` | Errors, danger actions | deep red | soft red |
 | `success` | Positive status | green | green |
 | `warning` | Caution status | amber | amber |
-| `border` / `input` | Subtle separation | translucent gray | light gray |
-| `ring` | Keyboard focus | violet | violet |
-| `chart-1…5` | Data accents | violet → rose | violet → rose |
+| `border` / `input` | Subtle separation | light gray | translucent gray |
+| `ring` | Keyboard focus | indigo | violet |
+| `chart-1…5` | Data accents | indigo → rose | violet → rose |
 
 Semantic extras: `bg-surface`, `bg-surface-elevated`, `text-success`, `bg-warning/12`, `text-destructive`, etc.
 
 ## Typography
 
 - **Interface:** Geist (`--font-geist`) via `next/font/google`.
-- **Display:** Instrument Serif (`--font-display-var`) for headings and wordmark.
+- **Display:** Instrument Serif (`--font-display-var`) for marketing headings and wordmark.
+- **Social type:** compact Geist weights (`text-sm`, `text-xs`, `font-semibold`); large serif headings are reserved for landing pages and the design-system reference.
 - **Tailwind tokens:** `font-sans`, `font-heading`, `text-display`, `text-headline`, `text-title`.
 - **Scale:** display `3.25rem`, headline `2.25rem`, title `1.375rem`, plus Tailwind's default `xs`–`6xl` scale.
 
 ## Spacing
 
-Semantic tokens in `@theme`: `--spacing-gutter` (`1.5rem`), `--spacing-card` (`1.25rem`), `--spacing-section` (`4rem`). Components use Tailwind's numeric scale consistently: `2`, `3`, `4`, `6`, `8`, `12`, `16`, `24`.
+Semantic tokens in `@theme`: `--spacing-gutter` (`1.5rem`), `--spacing-card` (`1.25rem`), `--spacing-section` (`4rem`). Social surfaces use tighter `1`, `2`, `3`, `4`, `6`, `8` steps; marketing keeps the wider editorial rhythm.
 
 ## Radius
 
-Token `--radius` is `0.875rem`; derived utilities: `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-3xl`, `rounded-4xl`, and `rounded-full` for avatars/pills.
+Token `--radius` is `0.75rem`. Prefer `rounded-md`/`rounded-lg` for controls and media; reserve `rounded-full` for avatars and selected-state indicators. Large `rounded-2xl`–`rounded-3xl` treatments are no longer the social default.
 
 ## Elevation
 
-- `shadow-soft` — default card/media lift.
-- `shadow-lift` — dialogs, floating panels.
-- `shadow-glow` — primary gradient button halo.
+- `shadow-soft` — a 1px hairline lift; use sparingly.
+- `shadow-lift` — dialogs and floating panels only.
+- `shadow-glow` — a subtle primary focus ring, not a colored halo.
 
 ## Motion
 
 - Global easing token `--ease-soft` (`cubic-bezier(0.22, 1, 0.36, 1)`).
-- Animation tokens `--animate-float` and `--animate-float-slow` use the `luma-float` keyframe for gentle, looping image motion on the landing page.
+- Social surfaces avoid looping motion. The landing page keeps a restrained `--animate-float` editorial effect.
 - 150–500 ms transitions for hover, focus, dropdowns, dialogs, toasts, and image zoom.
 - `prefers-reduced-motion: reduce` collapses animations and transitions globally.
 
@@ -70,15 +71,15 @@ Tailwind defaults (`sm`, `md`, `lg`, `xl`, `2xl`) plus custom `3xl` (`96rem`) fo
 | Component | File | Notes |
 | --- | --- | --- |
 | Button | `components/ui/button.tsx` | shadcn/ui primitive; sizes `xs`, `sm`, `default`, `lg`, `icon*` |
-| PremiumButton | `components/ui/premium-button.tsx` | `gradient`, `soft`, `outline`, `ghost`, `danger` variants |
+| PremiumButton | `components/ui/premium-button.tsx` | `gradient` is now a flat primary action; `soft`, `outline`, `ghost`, `danger` variants |
 | IconButton | `components/ui/icon-button.tsx` | Required `label`, auto tooltip, `aria-label` |
-| Input | `components/ui/input.tsx` | shadcn/ui; dark-aware focus ring |
+| Input | `components/ui/input.tsx` | shadcn/ui; theme-aware focus ring |
 | Textarea | `components/ui/textarea.tsx` | shadcn/ui |
 | FormField | `components/shared/form-field.tsx` | Semantic label/hint/error wrapper; `hint` accepts text or a React node |
 | Avatar system | `components/ui/avatar.tsx` | Image + initials fallback; used by UserPreview |
 | Badge | `components/ui/badge.tsx` | shadcn/ui base |
 | StatusBadge | `components/ui/status-badge.tsx` | `neutral`, `brand`, `success`, `warning`, `danger` |
-| Card | `components/ui/card.tsx` | shadcn/ui; `font-heading` titles |
+| Card | `components/ui/card.tsx` | shadcn/ui; retained for settings/admin density, not the social feed |
 | Dialog / Modal | `components/ui/dialog.tsx` | Radix focus trap + animation |
 | Dropdown | `components/ui/dropdown-menu.tsx` | Radix keyboard navigation |
 | Tooltip | `components/ui/tooltip.tsx` + `TooltipProvider` | Radix; icon buttons get one automatically |
@@ -86,20 +87,21 @@ Tailwind defaults (`sm`, `md`, `lg`, `xl`, `2xl`) plus custom `3xl` (`96rem`) fo
 | Skeleton | `components/ui/skeleton.tsx` + `components/shared/skeletons.tsx` | Lines, avatars, user previews, cards |
 | Spinner | `components/ui/spinner.tsx` | Accessible `role="status"` |
 | Toast | `components/ui/toast.tsx` | Radix provider + `useToast()` with tones |
-| ImageContainer | `components/shared/image-container.tsx` | Ratios (`square`, `portrait`, `landscape`, `wide`, `fill`), `fit` (`cover`/`contain`), next/image, loading skeleton, gradient fallback, `unoptimized` escape hatch |
+| ImageContainer | `components/shared/image-container.tsx` | Ratios (`square`, `portrait`, `landscape`, `wide`, `fill`), `fit` (`cover`/`contain`), next/image, loading skeleton, fallback, `unoptimized` escape hatch |
 | SensitiveSurface | `components/shared/sensitive-surface.tsx` | Blocks context menu/drag and disables selection for report evidence/private surfaces; cannot prevent OS screenshots |
 | UserPreview | `components/shared/user-preview.tsx` | Avatar, name, handle, verified, presence |
 | EmptyState | `components/shared/empty-state.tsx` | Icon, title, description, action |
 | ErrorState | `components/shared/error-state.tsx` | `role="alert"`, title, description, action |
-| ThemeToggle | `components/shared/theme-toggle.tsx` | Toggles optional light mode; dark is default |
+| SocialNav | `components/messaging/social-nav.tsx` | Mobile bottom bar + desktop sidebar; DB-derived unread/realtime badges |
+| ThemeToggle | `components/shared/theme-toggle.tsx` | Toggles optional dark mode; light is default |
 
-## Landing, auth, and profile layers
+## Landing, auth, and social layers
 
 Route groups give each surface its own shell without changing URLs:
 
 - `app/(site)/layout.tsx` — marketing navigation + full footer for `/`, `/design-system`, and policy pages.
 - `app/(auth)/layout.tsx` — focused `AuthShell` for login, signup, and recovery pages.
-- `app/(social)/layout.tsx` — lightweight profile shell with brand, theme toggle, and mobile-first content column.
+- `app/(social)/layout.tsx` — compact mobile header, safe-area fixed bottom nav, and desktop sidebar for feed, search, reels, profile, and messages.
 
 ### Landing components
 
@@ -115,38 +117,37 @@ Route groups give each surface its own shell without changing URLs:
 
 | Component | File | Notes |
 | --- | --- | --- |
-| AuthShell | `components/auth/auth-shell.tsx` | Editorial image panel + centered form column |
-| AuthFormWrapper | `components/auth/auth-form-wrapper.tsx` | Shared card, eyebrow, title, description, footer |
+| AuthShell | `components/auth/auth-shell.tsx` | Compact centered form column with a small header |
+| AuthFormWrapper | `components/auth/auth-form-wrapper.tsx` | Shared heading and footer region; no oversized card |
 | AuthAlert | `components/auth/auth-alert.tsx` | `error`, `warning`, `success`, `info` tones with live regions |
 | AuthCheckbox | `components/auth/auth-checkbox.tsx` | Native checkbox with link-friendly label |
 | PasswordInput | `components/auth/password-input.tsx` | Labeled show/hide toggle, `aria-pressed` state |
 | PasswordStrength | `components/auth/password-strength.tsx` | Local score meter and checklist; never persisted |
 | SubmitButton | `components/auth/submit-button.tsx` | Full-width primary action with loading state |
 | AuthDivider | `components/auth/auth-divider.tsx` | Decorative separator |
-| SocialLoginButton | `components/auth/social-login-button.tsx` | Disabled Google boundary with pending-setup label |
+| SocialLoginButton | `components/auth/social-login-button.tsx` | Disabled Google boundary retained for setup, not rendered in forms |
 | Auth forms | `components/auth/forms/` | Zod-validated forms wired to real Supabase Auth server actions |
 
-### Profile components
+### Social components
 
 | Component | File | Notes |
 | --- | --- | --- |
-| ProfileAvatar | `components/profile/profile-avatar.tsx` | Safe HTTP(S) image or gradient/initials fallback |
-| ProfileHeader | `components/profile/profile-header.tsx` | Cover, identity, bio, metadata, actions, stats |
-| ProfileStats | `components/profile/profile-stats.tsx` | DB-backed counts plus working follower/following dialogs |
-| FollowButton | `components/profile/follow-button.tsx` | DB-derived state, optimistic toggle, two-step unfollow, server-confirmed feedback |
-| ProfileTabs | `components/profile/profile-tabs.tsx` | Real Neon-backed posts plus honest tagged empty state |
-| ProfilePostsGrid | `components/profile/profile-posts-grid.tsx` | Responsive media grid with count badge and empty state |
-| ProfileMediaForms | `components/profile/profile-media-forms.tsx` | Owner avatar/cover previews and validated uploads |
-| UserList | `components/profile/user-list.tsx` | Reusable follower/following/suggestion rows with status actions |
-| EditProfileForm | `components/profile/edit-profile-form.tsx` | Owner form with validation, save, cancel, success/error states |
-| ProfileSkeleton | `components/profile/profile-skeleton.tsx` | Loading states for profile and list routes |
-| SocialListView | `components/profile/social-list-view.tsx` | Cursor-ready list shell with empty/error states |
+| SocialNav | `components/messaging/social-nav.tsx` | Home, Search, Create, Reels, Profile; unread badges and realtime refresh preserved |
+| PostCard | `components/posts/post-card.tsx` | Media-first post with divider separation, likes, comments, owner controls |
+| StoriesTray | `components/stories/stories-tray.tsx` | Compact horizontal story strip from real data |
+| ProfileHeader | `components/profile/profile-header.tsx` | Compact avatar, stats, actions, bio, and links |
+| ProfileTabs | `components/profile/profile-tabs.tsx` | Posts, honest Reels empty tab, honest Tagged empty tab |
+| ProfilePostsGrid | `components/profile/profile-posts-grid.tsx` | Tight three-column grid with empty state |
+| InboxView | `components/messaging/inbox-view.tsx` | Border-list conversations plus local search |
+| ConversationView | `components/messaging/conversation-view.tsx` | Bottom-anchored composer and scrollable message region |
+| NotificationCenter | `components/notifications/notification-center.tsx` | Today / Yesterday / Earlier groups |
+| Reels | `app/(social)/reels/page.tsx` | Honest empty destination; no invented video model |
 
 All landing photography is centralized in `lib/media.ts` and currently points to stable Unsplash CDN IDs. Images are rendered unoptimized because the local arm64 runtime cannot load the native image optimizer; replace the URLs with owned assets when available.
 
 ## Usage rules
 
-1. Use tokens (`bg-surface`, `text-muted-foreground`, `shadow-lift`) instead of raw colors.
+1. Use tokens (`bg-surface`, `text-muted-foreground`, `shadow-soft`) instead of raw colors.
 2. Compose from the components above rather than duplicating utility strings.
 3. Keep controls semantic: real `<button>`, `<label>`, `<input>`, and Radix primitives.
 4. Prefer `PremiumButton` for primary moments; use `Button` for routine actions.

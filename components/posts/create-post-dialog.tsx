@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactElement } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -64,7 +64,7 @@ async function readDimensions(file: File): Promise<{ width: number | null; heigh
 }
 
 /** Authenticated create-post modal with drag-and-drop, ordering, and progress. */
-export function CreatePostDialog() {
+export function CreatePostDialog({ trigger }: { trigger?: ReactElement }) {
   const router = useRouter();
   const { toast } = useToast();
   const inputId = useId();
@@ -238,10 +238,12 @@ export function CreatePostDialog() {
       }}
     >
       <DialogTrigger asChild>
-        <PremiumButton premiumVariant="gradient" size="lg">
-          <ImagePlus className="size-4" aria-hidden="true" />
-          Create post
-        </PremiumButton>
+        {trigger ?? (
+          <PremiumButton premiumVariant="gradient" size="lg">
+            <ImagePlus className="size-4" aria-hidden="true" />
+            Create post
+          </PremiumButton>
+        )}
       </DialogTrigger>
 
       <DialogContent
@@ -404,7 +406,7 @@ export function CreatePostDialog() {
               </div>
               <div className="h-2 overflow-hidden rounded-full bg-muted">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-violet-500 to-sky-500 transition-[width] duration-200"
+                  className="h-full rounded-full bg-primary transition-[width] duration-200"
                   style={{ width: `${progress}%` }}
                 />
               </div>

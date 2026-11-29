@@ -87,21 +87,17 @@ export default async function PostsPage() {
   const nextHref = `/posts?${nextParams.toString()}`;
 
   return (
-    <PageContainer className="max-w-2xl space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-xs uppercase tracking-[0.18em] text-primary">The feed</p>
-          <h1 className="font-heading text-2xl tracking-tight sm:text-3xl">Your feed</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Posts from you and the people you follow, newest first.
-          </p>
+    <PageContainer className="max-w-[720px]">
+      <div className="flex items-center justify-between gap-3 py-2">
+        <h1 className="text-base font-semibold">Home</h1>
+        <div className="hidden sm:block">
+          <CreatePostControl isAuthenticated={Boolean(viewer)} />
         </div>
-        <CreatePostControl isAuthenticated={Boolean(viewer)} />
       </div>
 
       {viewer ? <StoriesTray groups={storyGroups} /> : null}
 
-      <form action="/posts" method="get" className="flex flex-wrap items-center gap-2">
+      <form action="/posts" method="get" className="flex items-center gap-2 border-b border-border/70 py-2">
         <div className="relative min-w-0 flex-1">
           <Search
             className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
@@ -182,7 +178,7 @@ export default async function PostsPage() {
           ) : null}
         </div>
       ) : (
-        <div className="space-y-6">
+        <div>
           {page.items.map((post) => (
             <PostCard
               key={post.id}

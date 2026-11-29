@@ -40,7 +40,7 @@ function Meter({
   bandLabel: string;
 }) {
   return (
-    <div className="rounded-xl border border-border/70 bg-surface/40 p-4">
+    <div className="border-b border-border/70 pb-3 last:border-0">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-sm font-medium">{label}</span>
         <StatusBadge tone={unassessed ? "neutral" : "brand"}>
@@ -104,9 +104,9 @@ export async function ReputationBars({
   const band = riskBand(risk?.score ?? null);
 
   return (
-    <section aria-labelledby="reputation-heading" className="rounded-2xl border border-border/70 bg-card/70 p-4 sm:p-5">
+    <section aria-labelledby="reputation-heading" className="border-b border-border/70 pb-5">
       <div className="mb-4">
-        <h2 id="reputation-heading" className="font-heading text-lg tracking-tight">
+        <h2 id="reputation-heading" className="text-sm font-semibold">
           Reputation signals
         </h2>
         <p className="text-xs text-muted-foreground">
@@ -143,7 +143,7 @@ export async function ReputationBars({
         />
       </div>
 
-      <details className="mt-4 rounded-xl border border-border/60 bg-surface/40 p-3 text-xs leading-relaxed text-muted-foreground">
+      <details className="mt-3 border-t border-border/70 pt-3 text-xs leading-relaxed text-muted-foreground">
         <summary className="cursor-pointer font-medium text-foreground">
           How these signals work
         </summary>

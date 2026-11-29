@@ -67,7 +67,7 @@ export default async function PostPage({ params }: PostPageProps) {
   if (!post) notFound();
 
   return (
-    <PageContainer className="max-w-2xl space-y-5">
+    <PageContainer className="max-w-[720px]">
       <PremiumButton premiumVariant="ghost" asChild>
         <Link href="/posts">
           <ArrowLeft className="size-4" aria-hidden="true" />
